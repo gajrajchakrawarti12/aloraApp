@@ -1,5 +1,6 @@
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
+import { useEffect } from "react";
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../src/hooks";
@@ -146,16 +147,14 @@ export default function Index() {
   const router = useRouter();
   const { width, height } = useWindowDimensions();
   const styles = createResponsiveStyles(width, height);
-  const { user, isLoading, signOut, isAuthenticated } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
 
-  const handleSignOut = async () => {
-    try {
-      await signOut();
-      router.replace("/auth/signin");
-    } catch (error) {
-      console.error("Error signing out:", error);
+  // Navigate to tabs when user is authenticated
+  useEffect(() => {
+    if (!isLoading && isAuthenticated && user) {
+      router.replace("/(tabs)");
     }
-  };
+  }, [isLoading, isAuthenticated, user, router]);
 
   // Show loading indicator while checking auth state
   if (isLoading) {
@@ -168,21 +167,12 @@ export default function Index() {
     );
   }
 
-  // Show welcome screen if user is authenticated
+  // Show loading while navigation is happening
   if (isAuthenticated && user) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.welcomeContainer}>
-          <Text style={styles.welcomeText}>Welcome, {user.fullName}!</Text>
-          <Text style={styles.userFullName}>{user.fullName}</Text>
-          <Text style={styles.userEmail}>{user.email}</Text>
-          <Text style={styles.userPhone}>{user.phone}</Text>
-          <TouchableOpacity 
-            style={styles.signOutButton}
-            onPress={handleSignOut}
-          >
-            <Text style={styles.signOutButtonText}>Sign Out</Text>
-          </TouchableOpacity>
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color="#1E6FE0" />
         </View>
       </SafeAreaView>
     );

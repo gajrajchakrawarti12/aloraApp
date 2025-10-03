@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { API_BASE_URL, AUTH_ENDPOINTS, BOOKING_ENDPOINTS, SERVICE_ENDPOINTS, USER_ENDPOINTS } from '../../src/constants/api';
+import { API_BASE_URL, AUTH_ENDPOINTS, BOOKING_ENDPOINTS, FAQ_ENDPOINTS, FAVORITE_ENDPOINTS, FEEDBACK_ENDPOINTS, NOTIFICATION_ENDPOINTS, PROFESSIONAL_ENDPOINTS, REACHUS_ENDPOINTS, REVIEW_ENDPOINTS, SERVICE_ENDPOINTS, USER_ENDPOINTS } from '../../src/constants/api';
 
 // Function to get authentication headers
 const getAuthHeaders = async () => {
@@ -124,17 +124,53 @@ export const ApiService = {
     }),
 
   getMe: () => apiRequest(AUTH_ENDPOINTS.ME),
+  
+  forgotPassword: (identifier: string) => 
+    apiRequest(AUTH_ENDPOINTS.FORGOT_PASSWORD, {
+      method: 'POST',
+      body: JSON.stringify({ identifier }),
+    }),
+    
+  resetPassword: (token: string, newPassword: string) => 
+    apiRequest(AUTH_ENDPOINTS.RESET_PASSWORD, {
+      method: 'POST',
+      body: JSON.stringify({ token, newPassword }),
+    }),
+    
+  verifyEmail: (token: string) => 
+    apiRequest(AUTH_ENDPOINTS.VERIFY_EMAIL, {
+      method: 'POST',
+      body: JSON.stringify({ token }),
+    }),
 
   // User endpoints
   getUserProfile: () => apiRequest(USER_ENDPOINTS.PROFILE),
+  
+  getUserById: (id: string) => apiRequest(`${USER_ENDPOINTS.PROFILE}/${id}`),
   
   updateUserProfile: (data: any) => 
     apiRequest(USER_ENDPOINTS.PROFILE, {
       method: 'PUT',
       body: JSON.stringify(data),
     }),
+    
+  getUserReviews: (id: string) => apiRequest(USER_ENDPOINTS.REVIEWS.replace(':id', id)),
+  
+  getUserSettings: () => apiRequest(USER_ENDPOINTS.SETTINGS),
+  
+  updateUserSettings: (data: any) => 
+    apiRequest(USER_ENDPOINTS.SETTINGS, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+    
+  changePassword: (currentPassword: string, newPassword: string) => 
+    apiRequest(USER_ENDPOINTS.CHANGE_PASSWORD, {
+      method: 'PUT',
+      body: JSON.stringify({ currentPassword, newPassword }),
+    }),
 
-  // Service endpoints (example)
+  // Service endpoints
   getServices: () => apiRequest(SERVICE_ENDPOINTS.SERVICES),
   
   getServiceById: (id: string) => apiRequest(`${SERVICE_ENDPOINTS.SERVICES}/${id}`),
@@ -144,12 +180,122 @@ export const ApiService = {
       method: 'POST',
       body: JSON.stringify(data),
     }),
+    
+  updateService: (id: string, data: any) => 
+    apiRequest(`${SERVICE_ENDPOINTS.SERVICES}/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+    
+  deleteService: (id: string) => 
+    apiRequest(`${SERVICE_ENDPOINTS.SERVICES}/${id}`, {
+      method: 'DELETE',
+    }),
 
-  // Booking endpoints (example)
+  // Professional/Provider endpoints
+  getProfessionals: () => apiRequest(PROFESSIONAL_ENDPOINTS.PROFESSIONALS),
+  
+  getProfessionalById: (id: string) => apiRequest(PROFESSIONAL_ENDPOINTS.PROFESSIONAL_BY_ID.replace(':id', id)),
+
+  // Booking endpoints
   getBookings: () => apiRequest(BOOKING_ENDPOINTS.BOOKINGS),
+  
+  getBookingById: (id: string) => apiRequest(BOOKING_ENDPOINTS.BOOKING_BY_ID.replace(':id', id)),
   
   createBooking: (data: any) => 
     apiRequest(BOOKING_ENDPOINTS.BOOKINGS, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+    
+  updateBookingStatus: (id: string, status: string) => 
+    apiRequest(BOOKING_ENDPOINTS.BOOKING_STATUS.replace(':id', id), {
+      method: 'PUT',
+      body: JSON.stringify({ status }),
+    }),
+    
+  rateBooking: (id: string, rating: number, review: string) => 
+    apiRequest(BOOKING_ENDPOINTS.BOOKING_RATING.replace(':id', id), {
+      method: 'PUT',
+      body: JSON.stringify({ rating, review }),
+    }),
+
+  // Review endpoints
+  getReviews: (professionalId?: string) => {
+    const url = professionalId 
+      ? `${REVIEW_ENDPOINTS.REVIEWS}?professionalId=${professionalId}`
+      : REVIEW_ENDPOINTS.REVIEWS;
+    return apiRequest(url);
+  },
+  
+  getReviewById: (id: string) => apiRequest(REVIEW_ENDPOINTS.REVIEW_BY_ID.replace(':id', id)),
+  
+  createReview: (data: any) => 
+    apiRequest(REVIEW_ENDPOINTS.REVIEWS, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+    
+  updateReview: (id: string, data: any) => 
+    apiRequest(REVIEW_ENDPOINTS.REVIEW_BY_ID.replace(':id', id), {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    }),
+    
+  deleteReview: (id: string) => 
+    apiRequest(REVIEW_ENDPOINTS.REVIEW_BY_ID.replace(':id', id), {
+      method: 'DELETE',
+    }),
+
+  // Favorite endpoints
+  getFavorites: () => apiRequest(FAVORITE_ENDPOINTS.FAVORITES),
+  
+  addToFavorites: (professionalId: string) => 
+    apiRequest(FAVORITE_ENDPOINTS.FAVORITES, {
+      method: 'POST',
+      body: JSON.stringify({ professionalId }),
+    }),
+    
+  removeFromFavorites: (professionalId: string) => 
+    apiRequest(FAVORITE_ENDPOINTS.FAVORITE_BY_ID.replace(':professionalId', professionalId), {
+      method: 'DELETE',
+    }),
+    
+  isFavorite: (professionalId: string) => 
+    apiRequest(FAVORITE_ENDPOINTS.FAVORITE_BY_ID.replace(':professionalId', professionalId)),
+
+  // Notification endpoints
+  getNotifications: () => apiRequest(NOTIFICATION_ENDPOINTS.NOTIFICATIONS),
+  
+  markNotificationAsRead: (id: string) => 
+    apiRequest(NOTIFICATION_ENDPOINTS.NOTIFICATION_READ.replace(':id', id), {
+      method: 'PUT',
+    }),
+    
+  markAllNotificationsAsRead: () => 
+    apiRequest(NOTIFICATION_ENDPOINTS.NOTIFICATIONS_READ_ALL, {
+      method: 'PUT',
+    }),
+
+  // FAQ endpoints
+  getFAQs: () => apiRequest(FAQ_ENDPOINTS.FAQS),
+  
+  getFAQById: (id: string) => apiRequest(FAQ_ENDPOINTS.FAQ_BY_ID.replace(':id', id)),
+
+  // Feedback endpoints
+  submitFeedback: (data: any) => 
+    apiRequest(FEEDBACK_ENDPOINTS.FEEDBACK, {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+    
+  getFeedback: () => apiRequest(FEEDBACK_ENDPOINTS.FEEDBACK),
+  
+  getFeedbackById: (id: string) => apiRequest(FEEDBACK_ENDPOINTS.FEEDBACK_BY_ID.replace(':id', id)),
+
+  // Reach Us endpoints
+  submitContactForm: (data: any) => 
+    apiRequest(REACHUS_ENDPOINTS.REACHUS, {
       method: 'POST',
       body: JSON.stringify(data),
     }),

@@ -1,8 +1,8 @@
 import { Stack } from "expo-router";
 import { useLayoutEffect } from "react";
 import { useWindowDimensions } from "react-native";
+import { ProtectedRoute } from "../src/components/ProtectedRoute";
 import { AuthProvider } from "../src/hooks";
-import { ProtectedRoute } from "./components/ProtectedRoute";
 
 export default function RootLayout() {
   const { width, height } = useWindowDimensions();
@@ -21,6 +21,7 @@ export default function RootLayout() {
         }}>
           <Stack.Screen name="index" />
           <Stack.Screen name="auth" />
+          <Stack.Screen name="(tabs)" />
         </Stack>
       </ProtectedRoute>
     </AuthProvider>

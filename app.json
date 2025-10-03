@@ -4,7 +4,7 @@
     "slug": "alora",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/alora-logo.png",
+    "icon": "./assets/images/icon.png",
     "scheme": "alora",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
@@ -23,8 +23,7 @@
       "package": "com.gajrajchakrawarti12.alora"
     },
     "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "output": "static"
     },
     "plugins": [
       "expo-router",
