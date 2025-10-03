@@ -1,24 +1,28 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
+import { Stack } from "expo-router";
+import { useLayoutEffect } from "react";
+import { useWindowDimensions } from "react-native";
+import { AuthProvider } from "../src/hooks";
+import { ProtectedRoute } from "./components/ProtectedRoute";
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const { width, height } = useWindowDimensions();
+  
+  // Adjust navigation based on screen size
+  useLayoutEffect(() => {
+    // This could be used for dynamic adjustments based on screen size if needed
+  }, [width, height]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AuthProvider>
+      <ProtectedRoute>
+        <Stack screenOptions={{
+          headerShown: false,
+          headerBackVisible: false,
+        }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="auth" />
+        </Stack>
+      </ProtectedRoute>
+    </AuthProvider>
   );
 }

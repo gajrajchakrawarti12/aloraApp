@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "aloraApp",
-    "slug": "aloraApp",
+    "name": "Alora",
+    "slug": "alora",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "aloraapp",
+    "icon": "./assets/images/alora-logo.png",
+    "scheme": "alora",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -13,13 +13,14 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#1E6FE0",
+        "foregroundImage": "./assets/images/alora-logo.png",
+        "backgroundImage": "./assets/images/alora-logo.png",
+        "monochromeImage": "./assets/images/alora-logo.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.gajrajchakrawarti12.alora"
     },
     "web": {
       "output": "static",
@@ -30,7 +31,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
+          "image": "./assets/images/alora-logo.png",
           "imageWidth": 200,
           "resizeMode": "contain",
           "backgroundColor": "#ffffff",
@@ -43,6 +44,13 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
-    }
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "70538136-9b41-4b63-88c4-0f10579478f8"
+      }
+    },
+    "owner": "gajrajchakrawarti12"
   }
 }
